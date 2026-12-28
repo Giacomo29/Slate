@@ -86,19 +86,76 @@
     say('Synced both pages to device.');
   });
 
+  var scrollTilt = 12, scrollTurn = -18;
+  var orbit = { yaw: 0, pitch: 0, pointer: null, x: 0, y: 0 };
+  function applyOrbit() {
+    if (!hero) return;
+    hero.style.transform = 'rotateX(' + (scrollTilt + orbit.pitch).toFixed(2) + 'deg) ' +
+      'rotateY(' + (scrollTurn + orbit.yaw).toFixed(2) + 'deg)';
+  }
   function onScroll() {
-    if (reduceMotion.matches || !hero) return;
+    if (!hero) return;
+    if (reduceMotion.matches) {
+      scrollTilt = 12; scrollTurn = -18;
+      return;
+    }
     var max = Math.max(1, hero.closest('.hero').offsetHeight);
     var t = Math.min(1, (window.scrollY || 0) / max);
-    hero.style.setProperty('--tilt', (12 - t * 24).toFixed(2) + 'deg');
-    hero.style.setProperty('--turn', (-18 + t * 76).toFixed(2) + 'deg');
+    scrollTilt = 12 - t * 24; scrollTurn = -18 + t * 76;
+    hero.style.setProperty('--tilt', scrollTilt.toFixed(2) + 'deg');
+    hero.style.setProperty('--turn', scrollTurn.toFixed(2) + 'deg');
+    applyOrbit();
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   if (reduceMotion.addEventListener) {
     reduceMotion.addEventListener('change', function () {
       if (reduceMotion.matches && hero) {
         hero.style.removeProperty('--tilt'); hero.style.removeProperty('--turn');
-      }
+        scrollTilt = 12; scrollTurn = -18;
+        if (orbit.yaw || orbit.pitch) applyOrbit();
+        else hero.style.removeProperty('transform');
+      } else onScroll();
+    });
+  }
+
+  if (hero) {
+    hero.removeAttribute('aria-hidden');
+    hero.setAttribute('tabindex', '0');
+    hero.setAttribute('role', 'img');
+    hero.setAttribute('aria-label', 'Slate device preview. Drag or use arrow keys to orbit; press Home to reset the view.');
+    hero.addEventListener('pointerdown', function (event) {
+      if (event.button !== 0 || orbit.pointer !== null) return;
+      orbit.pointer = event.pointerId;
+      orbit.x = event.clientX; orbit.y = event.clientY;
+      hero.setPointerCapture(event.pointerId);
+      hero.classList.add('is-dragging');
+      if (event.pointerType === 'mouse') hero.focus({ preventScroll: true });
+    });
+    hero.addEventListener('pointermove', function (event) {
+      if (event.pointerId !== orbit.pointer) return;
+      orbit.yaw += (event.clientX - orbit.x) * 0.4;
+      orbit.pitch = Math.max(-60, Math.min(60, orbit.pitch - (event.clientY - orbit.y) * 0.3));
+      orbit.x = event.clientX; orbit.y = event.clientY;
+      applyOrbit();
+    });
+    function endOrbit(event) {
+      if (event.pointerId !== orbit.pointer) return;
+      orbit.pointer = null;
+      hero.classList.remove('is-dragging');
+    }
+    hero.addEventListener('pointerup', endOrbit);
+    hero.addEventListener('pointercancel', endOrbit);
+    hero.addEventListener('lostpointercapture', endOrbit);
+    hero.addEventListener('keydown', function (event) {
+      var step = event.shiftKey ? 12 : 4;
+      if (event.key === 'ArrowLeft') orbit.yaw -= step;
+      else if (event.key === 'ArrowRight') orbit.yaw += step;
+      else if (event.key === 'ArrowUp') orbit.pitch = Math.min(60, orbit.pitch + step);
+      else if (event.key === 'ArrowDown') orbit.pitch = Math.max(-60, orbit.pitch - step);
+      else if (event.key === 'Home') { orbit.yaw = 0; orbit.pitch = 0; }
+      else return;
+      event.preventDefault();
+      applyOrbit();
     });
   }
 
