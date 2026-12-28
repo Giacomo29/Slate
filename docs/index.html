@@ -46,15 +46,30 @@
 
       <div class="hero-stage">
         <div id="hero-device" aria-hidden="true">
-          <div class="hero-body">
-            <div class="hero-screen">
-              <span></span><span></span><span></span>
-              <span></span><span></span><span></span>
-              <span></span><span></span><span></span>
-              <span></span><span></span><span></span>
+          <div class="hero-cradle">
+            <div class="hero-wedge">
+              <div class="wedge-face wedge-floor"></div>
+              <div class="wedge-face wedge-ramp"></div>
+              <div class="wedge-face wedge-rear"></div>
+              <div class="wedge-face wedge-side wedge-side-left"></div>
+              <div class="wedge-face wedge-side wedge-side-right"></div>
+            </div>
+            <div class="hero-chassis">
+              <div class="hero-face hero-front">
+                <div class="hero-screen">
+                  <span></span><span></span><span></span>
+                  <span></span><span></span><span></span>
+                  <span></span><span></span><span></span>
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+              <div class="hero-face hero-back"><span class="hero-brand">SLATE</span></div>
+              <div class="hero-face hero-edge hero-edge-top"></div>
+              <div class="hero-face hero-edge hero-edge-bottom"></div>
+              <div class="hero-face hero-edge hero-edge-left"></div>
+              <div class="hero-face hero-edge hero-edge-right"></div>
             </div>
           </div>
-          <div class="hero-cradle"></div>
         </div>
         <p class="orbit-hint">Drag to rotate <span aria-hidden="true">·</span> Arrow keys when focused</p>
       </div>
@@ -107,26 +122,41 @@
 
       <div class="demo-layout">
         <div class="studio">
-          <h3>Slate Studio — edit your layout</h3>
-          <div class="demo-controls">
-            <label for="app-picker">App</label>
-            <select id="app-picker">
-              <option value="music">Music</option>
-              <option value="terminal">Terminal</option>
-              <option value="browser">Browser</option>
-              <option value="mail">Mail</option>
-              <option value="calendar">Calendar</option>
-              <option value="shortcuts">Shortcuts</option>
-            </select>
-            <button id="add-app" type="button">Add app</button>
-            <button id="sync" type="button">Sync</button>
-          </div>
-          <p id="status" role="status" aria-live="polite">Ready.</p>
-          <div id="studio-grid" class="device-grid" aria-label="Studio layout grid"></div>
-          <div class="pager">
-            <button id="studio-prev" type="button" aria-label="Previous studio page">&larr;</button>
-            <span id="studio-page">Page 1</span>
-            <button id="studio-next" type="button" aria-label="Next studio page">&rarr;</button>
+          <div class="studio-window">
+            <div class="studio-titlebar">
+              <span class="studio-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+              <h3 class="studio-title">Slate Studio</h3>
+            </div>
+            <div class="studio-body">
+              <div class="studio-sidebar" aria-label="Studio sections">
+                <span class="studio-side-item is-active">Editor</span>
+                <span class="studio-side-item">Profiles</span>
+                <span class="studio-side-item">Display</span>
+                <span class="studio-side-item">Connection</span>
+              </div>
+              <div class="studio-workspace">
+                <div class="demo-controls">
+                  <label for="app-picker">App</label>
+                  <select id="app-picker">
+                    <option value="music">Music</option>
+                    <option value="terminal">Terminal</option>
+                    <option value="browser">Browser</option>
+                    <option value="mail">Mail</option>
+                    <option value="calendar">Calendar</option>
+                    <option value="shortcuts">Shortcuts</option>
+                  </select>
+                  <button id="add-app" type="button">Add app</button>
+                  <button id="sync" type="button">Sync</button>
+                </div>
+                <p id="status" role="status" aria-live="polite">Ready.</p>
+                <div id="studio-grid" class="device-grid" aria-label="Studio layout grid"></div>
+                <div class="pager">
+                  <button id="studio-prev" type="button" aria-label="Previous studio page">&larr;</button>
+                  <span id="studio-page">Page 1</span>
+                  <button id="studio-next" type="button" aria-label="Next studio page">&rarr;</button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
