@@ -1,0 +1,16 @@
+.DS_Store
+build/
+*.app/
+*.dSYM/
+*.o
+*.elf
+*.bin
+*.log
+__pycache__/
+.env
+.env.*
+*.p12
+*.pfx
+*.pem
+*.key
+AppIcon.iconset/

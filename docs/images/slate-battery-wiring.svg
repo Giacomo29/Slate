@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="580" viewBox="0 0 1200 580" role="img" aria-labelledby="title description">
+  <title id="title">Slate optional battery connection with a series slide switch</title>
+  <desc id="description">A protected single-cell 3.7 V LiPo battery positive lead passes through a series on-off switch to the development board BAT positive terminal. Battery negative connects directly to board battery ground. A separate USB-C 5 V connection can power the board with the switch open. Open switch isolates the battery and prevents charging. Terminal labels are logical, not physical connector positions.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#142030"/><stop offset="1" stop-color="#111923"/>
+    </linearGradient>
+    <linearGradient id="board" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#233b47"/><stop offset="1" stop-color="#192a36"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="580" rx="20" fill="url(#bg)"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="36" y="46" font-size="29" font-weight="700" fill="#f3f6fa">Optional battery wiring</text>
+    <text x="38" y="76" font-size="16" fill="#acbdce">External series switch · logical connections only, not a physical pinout</text>
+
+    <!-- Battery and board boundaries -->
+    <rect x="38" y="150" width="266" height="242" rx="15" fill="#202c39" stroke="#465b70" stroke-width="1.5"/>
+    <text x="60" y="182" font-size="13" font-weight="700" letter-spacing="1.4" fill="#acc6dc">PROTECTED BATTERY</text>
+    <rect x="62" y="202" width="128" height="113" rx="12" fill="#c6d0d8" stroke="#edf2f6" stroke-width="1.5"/>
+    <rect x="72" y="213" width="108" height="91" rx="8" fill="#a2afbb"/>
+    <rect x="92" y="196" width="68" height="17" rx="4" fill="#cba04b"/>
+    <text x="126" y="245" text-anchor="middle" font-size="20" font-weight="700" fill="#15222f">1S LiPo</text>
+    <text x="126" y="271" text-anchor="middle" font-size="21" font-weight="700" fill="#15222f">3.7 V</text>
+    <text x="60" y="363" font-size="15" fill="#d0dce8">Single cell, with protection</text>
+    <rect x="848" y="150" width="314" height="242" rx="15" fill="url(#board)" stroke="#527180" stroke-width="1.5"/>
+    <text x="870" y="182" font-size="13" font-weight="700" letter-spacing="1.4" fill="#b9d1df">SLATE / ESP32-S3 BOARD</text>
+    <rect x="1008" y="204" width="130" height="104" rx="9" fill="#14222c" stroke="#577381"/>
+    <text x="1073" y="241" text-anchor="middle" font-size="17" font-weight="700" fill="#ecf1f5">Onboard</text>
+    <text x="1073" y="265" text-anchor="middle" font-size="15" fill="#c2d0db">charger &amp;</text>
+    <text x="1073" y="285" text-anchor="middle" font-size="15" fill="#c2d0db">power circuit</text>
+    <text x="870" y="363" font-size="15" fill="#d0dce8">Freenove FNK0104B, 2.8″</text>
+
+    <!-- Positive lead, interrupted by SPST symbol. -->
+    <text x="318" y="199" font-size="14" font-weight="700" fill="#ff928f">POSITIVE (+)</text>
+    <text x="534" y="143" text-anchor="middle" font-size="14" font-weight="700" fill="#efeff6">S1 · SLIDE SWITCH</text>
+    <path d="M304 216H448 M620 216H848" stroke="#f36a66" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path d="M448 216L590 174" stroke="#f36a66" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="448" cy="216" r="7" fill="#152030" stroke="#f36a66" stroke-width="4"/>
+    <circle cx="620" cy="216" r="7" fill="#152030" stroke="#f36a66" stroke-width="4"/>
+    <circle cx="304" cy="216" r="7" fill="#f36a66"/>
+    <circle cx="848" cy="216" r="7" fill="#f36a66"/>
+    <text x="281" y="221" text-anchor="end" font-size="17" font-weight="700" fill="#ff928f">+</text>
+    <text x="873" y="222" font-size="17" font-weight="700" fill="#ff928f">BAT+</text>
+    <text x="534" y="247" text-anchor="middle" font-size="15" font-weight="700" fill="#ff928f">OPEN · OFF</text>
+    <text x="534" y="267" text-anchor="middle" font-size="13" fill="#aebdcb">One contact in series with battery +</text>
+
+    <!-- Direct negative connection. -->
+    <path d="M304 330H848" stroke="#d3dae2" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <circle cx="304" cy="330" r="7" fill="#d3dae2"/>
+    <circle cx="848" cy="330" r="7" fill="#d3dae2"/>
+    <text x="281" y="335" text-anchor="end" font-size="18" font-weight="700" fill="#d3dae2">−</text>
+    <text x="873" y="336" font-size="17" font-weight="700" fill="#d3dae2">BAT− / GND</text>
+    <text x="534" y="314" text-anchor="middle" font-size="14" font-weight="700" fill="#d3dae2">NEGATIVE (−) · DIRECT</text>
+
+    <!-- USB is a separate supply to the board. -->
+    <rect x="952" y="91" width="108" height="36" rx="9" fill="#293e50" stroke="#7ea8c4"/>
+    <text x="1006" y="114" text-anchor="middle" font-size="15" font-weight="700" fill="#dbecfa">USB-C 5 V</text>
+    <path d="M1006 127V150" stroke="#8ac4e5" stroke-width="3" stroke-linecap="round"/>
+    <path d="M999 142L1006 150L1013 142" stroke="#8ac4e5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+    <!-- Consequences, important even without surrounding README text. -->
+    <rect x="38" y="415" width="550" height="99" rx="12" fill="#1e2b39" stroke="#4b5c6e"/>
+    <circle cx="65" cy="445" r="7" fill="#8ce2b3"/>
+    <text x="82" y="450" font-size="18" font-weight="700" fill="#eaf3f8">ON · switch closed</text>
+    <text x="62" y="476" font-size="15" fill="#c4d2df">Battery connected. The onboard charger can charge it</text>
+    <text x="62" y="496" font-size="15" fill="#c4d2df">when USB-C is attached and the pack is compatible.</text>
+    <rect x="612" y="415" width="550" height="99" rx="12" fill="#1e2b39" stroke="#4b5c6e"/>
+    <circle cx="639" cy="445" r="7" fill="#f36a66"/>
+    <text x="656" y="450" font-size="18" font-weight="700" fill="#eaf3f8">OFF · switch open</text>
+    <text x="636" y="476" font-size="15" fill="#c4d2df">Battery isolated; charging stops. USB-C can still</text>
+    <text x="636" y="496" font-size="15" fill="#c4d2df">power Slate independently.</text>
+    <text x="38" y="550" font-size="14" fill="#a8bdce">Confirm board polarity, actual switch contacts and DC ratings before connecting any battery. Disconnect all power before assembly.</text>
+  </g>
+</svg>

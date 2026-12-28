@@ -1,0 +1,37 @@
+SLATE — CASE PER INTERRUTTORE A SLITTA DA 23,35 MM
+Versione da 22,8 mm di profondità complessiva.
+
+MISURE RICEVUTE (mm)
+- Lunghezza totale con alette: 23,35
+- Interasse fori, centro-centro: 18,30
+- Levetta: 5,40 x 3,78
+- Spazzamento complessivo della levetta: 9,36 (assunto come ingombro da bordo
+  esterno a bordo esterno alle due posizioni, non come spostamento del centro).
+- Profondità complessiva con pin: 16,50
+
+MODELLO
+- Fessura 10,0 x 4,4 mm (tolleranza totale +0,64 x +0,62).
+- Interasse 18,30 mm. Fori passanti diametro 2,7 mm, mantenuti dal modello
+  originale: controllare che le proprie viti siano compatibili.
+- Spessore parete 2 mm. Interruttore sul lato opposto a USB-C.
+- Dimensioni esterne case assemblato: 90,6 x 54,6 x 22,8 mm.
+- Il coperchio posteriore e il supporto 45° della versione 22,8 sono invariati.
+
+PRIMA DI STAMPARE IL GUSCIO
+1. Stampare Slate_test_interruttore_23_35.stl (28 x 13 x 2 mm).
+2. Presentare l'interruttore al provino, verificare che corrispondano i fori e
+   che la levetta scorra liberamente fino a entrambe le posizioni.
+3. Se 9,36 mm è lo spostamento del centro della levetta, e non lo spazzamento
+   totale, la fessura da 10 mm non sarà sufficiente. Non allargarla alla cieca:
+   occorre una revisione dimensionale del fissaggio.
+4. Verificare a secco gli ingombri reali dietro la parete: i 16,50 mm si
+   sviluppano verso l'interno del case lungo la normale al lato, non nello
+   spessore di 22,8 mm. L'altezza del corpo, i terminali, il cablaggio, i dadi
+   e la scheda/batteria possono comunque interferire. Il montaggio va provato
+   fisicamente, senza alimentazione.
+5. Se il provino e la verifica degli ingombri sono positivi, stampare il
+   frontale. Riutilizzare il coperchio e il supporto da 22,8 mm o stamparli
+   dall'archivio. Non scalare gli STL.
+
+Verifica digitale: esportazione OpenSCAD riuscita; ogni STL è una mesh chiusa,
+manifold, a un solo componente. Nessun montaggio o prova di stampa effettuato.

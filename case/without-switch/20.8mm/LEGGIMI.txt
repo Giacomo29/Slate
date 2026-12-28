@@ -1,0 +1,57 @@
+DESKPAD 2.8 - PROTOTIPO CASE v1 (mm)
+Scheda: Freenove FNK0104B / LCDWIKI ES3C28P (touch capacitivo).
+Fonti: quote della DeskPad Build Guide fornite dall'utente;
+https://www.lcdwiki.com/res/ES3C28P/ES3C28P_Size.pdf
+
+FILE
+DeskPad_28_front.stl: cornice con tasca, quattro supporti e foro USB-C.
+DeskPad_28_back.stl: coperchio con quattro supporti, fori viti, prese d'aria e accesso BOOT/RESET.
+DeskPad_28_fit_test.stl: cornice ridotta (6,1 mm di altezza) per controllare accoppiamento, finestra e fori.
+DeskPad_28.scad: sorgente parametrico modificabile con OpenSCAD.
+
+DIMENSIONI
+Esterno assemblato: 90,6 x 54,6 x 20,8 mm.
+Tasca PCB: 86,6 x 50,6 mm. Finestra minima: 58,65 x 44,2 mm.
+Pareti 2 mm, frontale 1,6 mm. Apertura USB-C 12,5 x 7 mm.
+Spazio nominale sopra i componenti posteriori: 6,4 mm (verificare sul pezzo reale).
+Batteria prevista: LiPo 403450, nominalmente 4 x 34 x 50 mm, da fissare sul retro
+con materiale isolante e non abrasivo, senza comprimere o piegare la cella.
+Nessun supporto specifico per altoparlante o foro microfono dedicato.
+
+STAMPA
+STL in millimetri, gia' orientati per la stampa: non ruotare il coperchio.
+PETG consigliato; PLA per prova di accoppiamento. Layer 0,20 mm; 3-4 pareti;
+4-5 strati superiore/inferiore; infill 15-20%. Supporti normalmente non necessari,
+ma controllare il ponte sopra la USB-C in anteprima slicer.
+Prima stampare fit_test, verificare posizione e dimensioni effettive della scheda.
+Poi stampare front e back. Verificare anche la posizione USB-C, BOOT/RESET.
+
+MONTAGGIO
+4 viti M3 x 18 mm (lunghezza sotto testa per testa cilindrica), con fori pilota
+nel frontale da 2,6 mm: avvitare a mano con delicatezza nel materiale stampato.
+Verificare il diametro pilota su un ritaglio di stampa; non forzare le viti.
+Controllare che le colonnine appoggino solo sulla zona dei fori di montaggio,
+che le viti non tocchino altri componenti, e che il coperchio chiuda senza forza.
+Non montare la batteria finche' connettore, polarita', condizioni e corrente di
+carica ammessa non sono verificati. Non usare una batteria gonfia o danneggiata.
+Non comprimere la batteria tra PCB e retro. Se lo spazio non basta, aumentare
+il parametro total_depth e adeguare la lunghezza delle viti.
+
+VERIFICA
+I tre STL sono stati generati con OpenSCAD e verificati come mesh chiuse,
+ciascuno con un unico componente connesso. Non e' stato eseguito un test fisico
+ne' una simulazione di stampa. Quote USB e pulsanti ricavate dalla guida.
+
+VERSIONE INCLINATA - SUPPORTO DA SCRIVANIA
+DeskPad_supporto_45.stl: base a cuneo rimovibile, inclinazione 45 gradi rispetto al piano.
+DeskPad_supporto.scad: sorgente parametrico, angle=45; esportare STL dopo F6.
+Anteprima.png: anteprima geometrica, schermata illustrativa non parte del firmware.
+Ingombro base: circa 96,5 x 64,6 mm; altezza supporto 51,4 mm.
+Altezza complessiva con case montato circa 66,3 mm.
+Stampare con base piatta sul piatto, PETG o PLA, layer 0,2 mm, 3-4 pareti,
+4-5 strati superiore/inferiore, 15% infill. Controllare eventuali supporti
+sotto le linguette di ritenzione nello slicer. Aggiungere piedini antiscivolo.
+La custodia si appoggia sulle guide e si sfila verso l'alto, senza viti aggiuntive.
+Spazio di ventilazione nominale 2,2 mm sul retro; ingresso USB laterale libero.
+Non forzare l'inserimento; gioco laterale nominale 0,35 mm per lato.
+Mesh del supporto chiusa, orientata e connessa; montaggio fisico non verificato.

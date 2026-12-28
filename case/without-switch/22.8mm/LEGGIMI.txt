@@ -1,0 +1,22 @@
+SLATE — CASE SENZA INTERRUTTORE, 22,8 MM
+
+Versione standard più profonda: 90,6 x 54,6 x 22,8 mm.
+Stessa geometria della versione con interruttore 23,35 mm,
+ma con parete laterale piena, senza fessura o fori di fissaggio.
+
+- Slate_front_22_8.stl: frontale senza interruttore.
+- Slate_back_22_8.stl: coperchio posteriore.
+- Slate_supporto_45_22_8.stl: supporto da scrivania a 45 gradi.
+- DeskPad_28_fit_test.stl: provino per l'accoppiamento della scheda.
+- Slate_case_22_8.scad e Slate_supporto_45_22_8.scad: sorgenti OpenSCAD.
+
+Non mescolare i frontali e i coperchi della versione da 20,8 mm
+con quelli da 22,8 mm. Il supporto STL e il provino PCB sono comuni.
+Stampare prima il provino; non scalare i modelli.
+PLA o PETG, layer 0,20 mm, 3-4 pareti, infill 15-20%.
+Verificare fisicamente viti, connettori, clearance e chiusura senza forza.
+Non comprimere la batteria. Verificare polarità e compatibilità prima
+di collegarla; provare il montaggio a dispositivo disalimentato.
+
+Il frontale è stato rigenerato con OpenSCAD e verificato digitalmente
+come mesh chiusa e connessa. Nessuna prova fisica di stampa effettuata.
