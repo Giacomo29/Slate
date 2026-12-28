@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Slate — an open source 2.8 inch 320x240 touchscreen controller for macOS, ESP32-S3, USB-C and experimental local Wi-Fi. Beta prototype.">
+  <title>Slate — Open Source Touchscreen Controller for macOS</title>
+  <link rel="stylesheet" href="landing.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="./">Slate</a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#features">Features</a>
+      <a href="#demo">Demo</a>
+      <a href="#hardware">Hardware</a>
+      <a href="https://github.com/Giacomo29/Slate" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="hero-eyebrow">Open source &middot; Beta prototype</p>
+        <h1>Your Mac, one touch away.</h1>
+        <p class="hero-sub">
+          Slate is a 2.8&Prime; 320&times;240 touchscreen controller built on ESP32-S3.
+          Plug it in over USB-C — or connect over experimental local Wi-Fi — and drive
+          12 buttons, pages, folders, profiles, media, app launches, Shortcuts and
+          live Mac metrics from a device you can print yourself.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="https://github.com/Giacomo29/Slate" rel="noopener">Get the source on GitHub</a>
+          <a class="btn btn-secondary" href="#demo">Try the browser demo</a>
+        </div>
+        <ul class="hero-facts">
+          <li>2.8&Prime; 320&times;240 touchscreen</li>
+          <li>ESP32-S3 &middot; USB-C &middot; experimental Wi-Fi</li>
+          <li>Removable 45&deg; printable stand</li>
+        </ul>
+      </div>
+
+      <div class="hero-stage">
+        <div id="hero-device" aria-hidden="true">
+          <div class="hero-body">
+            <div class="hero-screen">
+              <span></span><span></span><span></span>
+              <span></span><span></span><span></span>
+              <span></span><span></span><span></span>
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="hero-cradle"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section id="features" class="features">
+      <h2>Everything within reach</h2>
+      <div class="feature-grid">
+        <article class="feature">
+          <h3>12 buttons, endless layouts</h3>
+          <p>A 4&times;3 touch grid with pages and folders, so a single screen holds
+             every control you actually use.</p>
+        </article>
+        <article class="feature">
+          <h3>Profiles</h3>
+          <p>Switch layouts per context — work, streaming, focus — and let Slate
+             load the right one.</p>
+        </article>
+        <article class="feature">
+          <h3>Media &amp; app launch</h3>
+          <p>Control playback and launch macOS apps straight from the panel.</p>
+        </article>
+        <article class="feature">
+          <h3>Shortcuts</h3>
+          <p>Trigger macOS Shortcuts with a tap to automate multi-step routines.</p>
+        </article>
+        <article class="feature">
+          <h3>Live Mac metrics</h3>
+          <p>CPU, memory and more, streamed live to the screen over USB-C or
+             experimental local Wi-Fi.</p>
+        </article>
+        <article class="feature">
+          <h3>Print it yourself</h3>
+          <p>A printable enclosure and removable 45&deg; stand let you build Slate for your desk.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ DEMO ============ -->
+    <section id="demo" class="demo">
+      <h2>Interactive demo</h2>
+      <p class="demo-note">
+        <strong>Browser simulation.</strong> This demo runs entirely in your browser
+        and does not talk to a real Slate device. Use the picker to choose an app,
+        press <em>Add app</em> to place it on the studio grid, then use the page
+        arrows to flip pages on both sides. Press <em>Sync</em> to copy the studio
+        layout to the simulated device.
+      </p>
+
+      <div class="demo-layout">
+        <div class="studio">
+          <h3>Slate Studio — edit your layout</h3>
+          <div class="demo-controls">
+            <label for="app-picker">App</label>
+            <select id="app-picker">
+              <option value="music">Music</option>
+              <option value="terminal">Terminal</option>
+              <option value="browser">Browser</option>
+              <option value="mail">Mail</option>
+              <option value="calendar">Calendar</option>
+              <option value="shortcuts">Shortcuts</option>
+            </select>
+            <button id="add-app" type="button">Add app</button>
+            <button id="sync" type="button">Sync</button>
+          </div>
+          <p id="status" role="status" aria-live="polite">Ready.</p>
+          <div id="studio-grid" class="device-grid" aria-label="Studio layout grid"></div>
+          <div class="pager">
+            <button id="studio-prev" type="button" aria-label="Previous studio page">&larr;</button>
+            <span id="studio-page">Page 1</span>
+            <button id="studio-next" type="button" aria-label="Next studio page">&rarr;</button>
+          </div>
+        </div>
+
+        <div class="device">
+          <h3>Device — simulated Slate screen</h3>
+          <div class="device-frame">
+            <div id="device-grid" class="device-grid" aria-label="Simulated device grid"></div>
+          </div>
+          <div class="pager">
+            <button id="device-prev" type="button" aria-label="Previous device page">&larr;</button>
+            <span id="device-page">Page 1</span>
+            <button id="device-next" type="button" aria-label="Next device page">&rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HARDWARE ============ -->
+    <section id="hardware" class="hardware">
+      <h2>Hardware</h2>
+      <figure class="hardware-figure">
+        <img src="images/slate-enclosure.svg" alt="Slate enclosure with 2.8 inch touchscreen and removable 45 degree stand">
+        <figcaption>
+          Slate beta prototype enclosure: 2.8&Prime; 320&times;240 touchscreen on ESP32-S3,
+          USB-C connectivity, and a removable 45&deg; stand that you can 3D print.
+        </figcaption>
+      </figure>
+      <p>
+        The project is a beta prototype and fully open source — the app,
+        firmware and printable parts live on GitHub.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Slate is open source. Read the code, report issues and contribute at
+      <a href="https://github.com/Giacomo29/Slate" rel="noopener">github.com/Giacomo29/Slate</a>.
+    </p>
+    <p class="footer-meta">&copy; Slate contributors &middot; Beta prototype</p>
+  </footer>
+
+</body>
+</html>
