@@ -177,13 +177,33 @@
     <!-- ============ HARDWARE ============ -->
     <section id="hardware" class="hardware">
       <h2>Hardware</h2>
-      <figure class="hardware-figure">
-        <img src="images/slate-enclosure.svg" alt="Slate enclosure with 2.8 inch touchscreen and removable 45 degree stand">
-        <figcaption>
-          Slate beta prototype enclosure: 2.8&Prime; 320&times;240 touchscreen on ESP32-S3,
-          USB-C connectivity, and a removable 45&deg; stand that you can 3D print.
-        </figcaption>
-      </figure>
+      <div class="hardware-art">
+        <figure class="hardware-figure">
+          <img src="images/slate-enclosure.svg" alt="Slate enclosure with 2.8 inch touchscreen and removable 45 degree stand">
+          <figcaption>
+            Slate beta prototype enclosure: 2.8&Prime; 320&times;240 touchscreen on ESP32-S3,
+            USB-C connectivity, and a removable 45&deg; stand that you can 3D print.
+          </figcaption>
+        </figure>
+        <figure class="printer-figure">
+          <div class="printer-scene" aria-hidden="true">
+            <div class="printer">
+              <div class="printer-post printer-post-left"></div>
+              <div class="printer-post printer-post-right"></div>
+              <div class="printer-rail"></div>
+              <div class="printer-head"><span class="printer-nozzle"></span></div>
+              <div class="printer-bed">
+                <div class="printer-slate"><span class="printer-layer"></span></div>
+              </div>
+              <div class="printer-base"></div>
+            </div>
+          </div>
+          <figcaption>
+            Animated render: the print head travels the gantry, laying thin layers
+            onto a graphite Slate enclosure on the bed.
+          </figcaption>
+        </figure>
+      </div>
       <p>
         The project is a beta prototype and fully open source — the app,
         firmware and printable parts live on GitHub.

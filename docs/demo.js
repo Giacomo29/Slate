@@ -125,11 +125,11 @@
     hero.setAttribute('aria-label', 'Slate device preview. Drag or use arrow keys to orbit; press Home to reset the view.');
     hero.addEventListener('pointerdown', function (event) {
       if (event.button !== 0 || orbit.pointer !== null) return;
+      if (event.pointerType === 'mouse') event.preventDefault();
       orbit.pointer = event.pointerId;
       orbit.x = event.clientX; orbit.y = event.clientY;
       hero.setPointerCapture(event.pointerId);
       hero.classList.add('is-dragging');
-      if (event.pointerType === 'mouse') hero.focus({ preventScroll: true });
     });
     hero.addEventListener('pointermove', function (event) {
       if (event.pointerId !== orbit.pointer) return;
